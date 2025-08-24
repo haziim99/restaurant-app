@@ -1,0 +1,47 @@
+<div class="container" *ngIf="restaurant">
+  <!-- Header -->
+  <div class="header">
+    <h1>{{restaurant.name}}</h1>
+    <p class="address">{{restaurant.address}}</p>
+  </div>
+
+  <!-- Burgers Section -->
+  <div class="section">
+    <h2>Burgers</h2>
+    <div class="item-grid">
+      <mat-card
+        *ngFor="let burger of restaurant.burgers"
+        class="item-card"
+        [class.unavailable]="!isBurgerAvailable(burger)"
+        (click)="openDetail('burger', burger.id)">
+
+        <div class="item-image">
+          <img [src]="burger.image" [alt]="burger.name">
+          <div *ngIf="burger.price" class="price-tag">{{burger.price}} USD</div>
+          <div *ngIf="!isBurgerAvailable(burger)" class="unavailable-overlay">
+            Currently not available
+          </div>
+        </div>
+
+        <mat-card-content>
+          <h3>{{burger.name}}</h3>
+          <p class="weight">{{burger.weight}} g</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Drinks Section -->
+  <div class="section">
+    <h2>Drinks</h2>
+    <div class="drinks-grid">
+      <div
+        *ngFor="let drink of restaurant.drinks"
+        class="drink-item"
+        (click)="openDetail('drink', drink.id)">
+        <img [src]="drink.image" [alt]="drink.name">
+        <p>{{drink.name}}</p>
+      </div>
+    </div>
+  </div>
+</div>

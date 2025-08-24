@@ -1,0 +1,39 @@
+{
+  "name": "Ahoi Burger!",
+  "address": "Road 1, 4020 Linz, Austria","burgers": [
+    {
+      "id": "big-burger",
+      "name": "Big Burger",
+      "price": 9.99,
+      "weight": 180,
+      "image": "assets/images/burger1.jpg",
+      "availability": {
+        "from": "2024-01-01",
+        "to": "2025-12-31"
+      }
+    },
+    {
+      "id": "small-burger",
+      "name": "Small Burger",
+      "price": 6.99,
+      "weight": 140,
+      "image": "assets/images/burger2.jpg",
+      "availability": {
+        "from": "2023-01-01",
+        "to": "2024-06-30"
+      }
+    },
+    {
+      "id": "medium-burger",
+      "name": "Medium Burger",
+      "price": 7.99,
+      "weight": 120,
+      "image": "assets/images/burger3.jpg"
+    }
+  ],
+  "drinks": [
+    {"id": "long-island", "name": "Long Island Ice Tea", "image": "assets/images/drink1.jpg"},
+    {"id": "orange-juice", "name": "Orange Juice", "image": "assets/images/drink2.jpg"},
+    {"id": "coffee", "name": "Coffee", "image": "assets/images/drink3.jpg"}
+  ]
+}

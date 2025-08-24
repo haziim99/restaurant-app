@@ -1,0 +1,55 @@
+<div class="container" *ngIf="item && restaurant">
+  <!-- Header -->
+  <div class="header">
+    <button mat-icon-button (click)="goBack()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>{{restaurant.name}}</h1>
+    <h2>{{item.name}}</h2>
+  </div>
+
+  <!-- Image -->
+  <div class="image-container">
+    <img [src]="item.image" [alt]="item.name">
+  </div>
+
+  <!-- Burger Details -->
+  <div *ngIf="isBurger(item)" class="details">
+    <div class="info-row">
+      <div class="info-item">
+        <strong>{{item.price}} USD</strong>
+        <span>Price</span>
+      </div>
+      <div class="info-item">
+        <strong>{{item.weight}} g</strong>
+        <span>Weight</span>
+      </div>
+      <div class="info-item">
+        <strong>{{item.vegetarian ? 'Yes' : 'No'}}</strong>
+        <span>Vegetarian</span>
+      </div>
+    </div>
+
+    <p class="description">{{item.description}}</p>
+
+    <div class="ingredients" *ngIf="item.specialIngredients?.length">
+      <h3>Special ingredients</h3>
+      <p>{{item.specialIngredients.join(', ')}}</p>
+    </div>
+
+    <div class="allergens" *ngIf="item.allergens?.length">
+      <h3>Allergens</h3>
+      <div class="allergen-tags">
+        <span *ngFor="let allergen of item.allergens" class="allergen-tag">
+          {{allergen}}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drink Details -->
+  <div *ngIf="!isBurger(item)" class="details">
+    <h2>{{item.name}}</h2>
+    <p *ngIf="item.price">Price: {{item.price}} USD</p>
+  </div>
+</div>
